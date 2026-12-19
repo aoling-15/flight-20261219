@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="KESTREL POST: every ring flips the world upside down — fly the dawn mail through a closing storm. 9 sorties, 27 legs, 216 flip rings, 12 fields, 36 contracts, 18 refits, 3 fronts, 24 feats.">
+<title>KESTREL POST: every ring flips the world upside down — fly the dawn mail through a closing storm. 9 sorties, 27 legs, 216 flip rings, 12 fields, 36 contracts, 18 refits, 3 fronts, 24 feats.</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+<canvas id="scene" width="1280" height="800" aria-label="Kestrel Post flight view"></canvas>
+<header class="counts" id="countsTop" aria-label="Game counts"></header>
+<div id="muteNote" aria-live="polite">🔊 sound on (M)</div>
+<main id="app" aria-label="KESTREL POST game"></main>
+<div id="ariaLive" class="sr-only" aria-live="polite"></div>
+<footer class="game-footer">KESTREL POST — every ring flips the world upside down. ←→ bank · ↑↓ pitch · R/F throttle · C cockpit · H help · Tab atlas.</footer>
+<footer class="counts" id="countsBottom" aria-label="Game counts"></footer>
+</div>
+<!-- 85 modules: registry, flight model, storm, render, screens, shot director -->
+<script src="src/00-kestrel-hook-and-registry.js"></script>
+<script src="src/01-seeded-rng-and-clamp.js"></script>
+<script src="src/02-fields-tallowick-to-osprey.js"></script>
+<script src="src/03-fields-vesper-to-marrow.js"></script>
+<script src="src/04-fields-saffron-to-northgate.js"></script>
+<script src="src/05-mailplanes-kestrel-and-dart.js"></script>
+<script src="src/06-mailplanes-albatross-and-snipe.js"></script>
+<script src="src/07-refit-engine-three-tiers.js"></script>
+<script src="src/08-refit-tanks-three-tiers.js"></script>
+<script src="src/09-refit-wings-three-tiers.js"></script>
+<script src="src/10-refit-hull-three-tiers.js"></script>
+<script src="src/11-refit-stormkit-three-tiers.js"></script>
+<script src="src/12-refit-gyro-three-tiers.js"></script>
+<script src="src/13-storm-hazards-icing-to-hail.js"></script>
+<script src="src/14-storm-hazards-downdraft-to-turbulence.js"></script>
+<script src="src/15-feats-first-flip-to-inverted-landing.js"></script>
+<script src="src/16-feats-all-rings-to-refitted.js"></script>
+<script src="src/17-feats-feather-to-northgate-post.js"></script>
+<script src="src/18-three-cargo-kinds.js"></script>
+<script src="src/19-forge-36-contracts.js"></script>
+<script src="src/20-three-storm-fronts.js"></script>
+<script src="src/21-sorties-s1-to-s3.js"></script>
+<script src="src/22-sorties-s4-to-s6.js"></script>
+<script src="src/23-sorties-s7-to-s9.js"></script>
+<script src="src/24-counts-measured-from-registry.js"></script>
+<script src="src/25-save-and-ledger.js"></script>
+<script src="src/26-synth-audio-chimes-no-drone.js"></script>
+<script src="src/27-input-keyboard-mouse-touch.js"></script>
+<script src="src/28-leg-builder-seeded-rings.js"></script>
+<script src="src/29-flight-state-and-launch.js"></script>
+<script src="src/30-refit-effects-ledger.js"></script>
+<script src="src/31-fuel-planner-and-burn.js"></script>
+<script src="src/32-physics-bank-pitch-stall.js"></script>
+<script src="src/33-rings-and-the-flip.js"></script>
+<script src="src/34-storm-closure-and-hazards.js"></script>
+<script src="src/35-divert-or-push.js"></script>
+<script src="src/36-approach-and-graded-landing.js"></script>
+<script src="src/37-pay-ledger-and-feats-check.js"></script>
+<script src="src/38-flight-step-orchestrator.js"></script>
+<script src="src/39-render-sky-and-sun.js"></script>
+<script src="src/40-render-islands-and-sea.js"></script>
+<script src="src/41-render-clouds.js"></script>
+<script src="src/42-render-storm-wall.js"></script>
+<script src="src/43-render-flip-rings.js"></script>
+<script src="src/44-render-runway-approach.js"></script>
+<script src="src/45-render-mailplane-chase.js"></script>
+<script src="src/46-render-cockpit-view.js"></script>
+<script src="src/47-render-scene-compose.js"></script>
+<script src="src/48-dom-helpers-and-stage.js"></script>
+<script src="src/49-counts-strip-always-on.js"></script>
+<script src="src/50-cover-hero-and-hook.js"></script>
+<script src="src/51-plane-select-four-mailplanes.js"></script>
+<script src="src/52-fuel-planner-panel.js"></script>
+<script src="src/53-sortie-list-nine-sorties.js"></script>
+<script src="src/54-refit-shop-eighteen.js"></script>
+<script src="src/55-cover-screen-compose.js"></script>
+<script src="src/56-flight-hud-top-strip.js"></script>
+<script src="src/57-instruments-attitude-compass.js"></script>
+<script src="src/58-sortie-panel-and-minimap.js"></script>
+<script src="src/59-hud-sync-every-frame.js"></script>
+<script src="src/60-divert-decision-overlay.js"></script>
+<script src="src/61-debrief-flight-recorder.js"></script>
+<script src="src/62-atlas-codex-counts.js"></script>
+<script src="src/63-screen-router.js"></script>
+<script src="src/64-mouse-drag-steering.js"></script>
+<script src="src/65-shot-director-staged-scenes.js"></script>
+<script src="src/66-boot-and-render-loop.js"></script>
+<script src="src/67-weather-radio-forecast.js"></script>
+<script src="src/68-approach-checklist.js"></script>
+<script src="src/69-stall-and-overspeed-warnings.js"></script>
+<script src="src/70-compass-tape-canvas.js"></script>
+<script src="src/71-ring-alignment-reticle.js"></script>
+<script src="src/72-damage-smoke-trail.js"></script>
+<script src="src/73-field-approach-notes.js"></script>
+<script src="src/74-sortie-briefings.js"></script>
+<script src="src/75-contract-ledger-totals.js"></script>
+<script src="src/76-grade-explainer.js"></script>
+<script src="src/77-pause-overlay.js"></script>
+<script src="src/78-help-overlay-h-key.js"></script>
+<script src="src/79-save-reset-in-atlas.js"></script>
+<script src="src/80-aria-live-banner.js"></script>
+<script src="src/81-adaptive-shake-and-motion.js"></script>
+<script src="src/82-throttle-detents.js"></script>
+<script src="src/83-recorder-export.js"></script>
+<script src="src/84-version-and-credits.js"></script>
+</body>
+</html>

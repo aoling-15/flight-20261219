@@ -1,0 +1,40 @@
+// Pay and feats are settled from the recorder facts at debrief.
+KP.settleLeg = (F, delivered) => {
+  if (!delivered) return { pay: 0, feats: [] };
+  let pay = F.leg.contract.pay / 3 * F.plane.cargo;
+  pay += F.hits * 4 + (F.grade ? F.grade.score * 0.35 : 0);
+  if (F.pushed) pay *= 1.45;
+  if (F.diverted) pay *= 0.68;
+  pay = Math.round(pay);
+  KP.save.scrip += pay;
+  const key = KP.legKey(F.s, F.l);
+  const prev = KP.save.done[key];
+  if (!prev || 'SABCD'.indexOf(F.grade.grade) < 'SABCD'.indexOf(prev)) KP.save.done[key] = F.grade.grade;
+  const earned = [];
+  const award = (id, ok) => { if (ok && !KP.save.feats[id]) { KP.save.feats[id] = true; earned.push(id); } };
+  award('first-flip', F.flips >= 1); award('righted', F.flips >= 2);
+  award('clean-leg', F.damage < 0.5); award('greased', F.grade.grade === 'S');
+  award('diverted', F.diverted); award('pushed', F.pushed);
+  award('fumes', F.fuel < 8); award('inverted-landing', F.inverted);
+  award('all-rings', F.hits === 8); award('skipper', F.misses >= 1 && !F.inverted);
+  award('storm-rider', F.leg.sortie.front === 2);
+  award('night-mail', F.s === 0 && F.l === 2); award('half-line', F.s === 4 && F.l === 2);
+  award('end-line', F.s === 8 && F.l === 2); award('rich', KP.save.scrip >= 400);
+  award('refitted', KP.refits.some(r => r.tier === 3 && KP.save.owned[r.id]));
+  award('feather', F.grade.sink < 120); award('centreline', F.grade.centreM <= 2);
+  award('slow-approach', F.speed < 48); award('fast-mail', F.time < 75);
+  award('no-miss-streak', F.maxStreak >= 6);
+  award('clinic-hero', F.leg.sortie.cargo === 'serum');
+  award('lamp-keeper', F.dest.id === 'widow'); award('northgate-post', F.dest.id === 'northgate');
+  KP.persist();
+  return { pay, feats: earned };
+};
+KP.finishLeg = (delivered, note) => {
+  const F = KP.G.F; if (!F || F.landed) return;
+  F.landed = true; F.phase = 'landed';
+  if (!delivered && !F.grade) F.grade = { score: 0, grade: '—', centreM: 0, sink: 0 };
+  KP.record(note);
+  const settled = KP.settleLeg(F, delivered);
+  KP.G.result = { delivered, note, pay: settled.pay, feats: settled.feats };
+  KP.G.screen = 'debrief'; KP.renderScreen();
+};
